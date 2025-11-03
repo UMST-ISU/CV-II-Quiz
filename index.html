@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyLearn • Cardiovascular System – II • MCQ Quiz</title>
+  <style>
+    :root {
+      --brand:#0b5ea8;
+      --brand-100:#e6f1fb;
+      --text:#0f172a;
+      --muted:#475569;
+      --bg:#f6f9fc;
+      --white:#ffffff;
+      --correct:#16a34a;
+      --wrong:#dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+      color:var(--text); background:var(--bg);
+    }
+    .container {
+      max-width: 940px; margin: 0 auto; padding: 1.25rem;
+    }
+    header {
+      text-align:center; padding: 1.5rem 0 1rem; margin-bottom: 1rem;
+      border-bottom: 6px solid var(--brand);
+      background: radial-gradient(1200px 240px at 50% -50%, var(--brand-100), transparent);
+    }
+    header img { width: 180px; max-width: 50vw; height:auto; display:block; margin:0 auto .5rem; border-radius:12px; }
+    header h1 { margin:.25rem 0 0; font-size: clamp(1.25rem, 2.5vw + .8rem, 2rem); letter-spacing:.2px; }
+    header p { margin:.25rem 0 0; color:var(--muted); }
+    .card {
+      background:var(--white); border:1px solid #e5e7eb; border-radius:16px; padding:1rem; margin:1rem 0;
+      box-shadow: 0 4px 16px rgba(2,6,23,.06);
+    }
+    .pill { display:inline-block; background:var(--brand-100); color:var(--brand); padding:.25rem .5rem; border-radius:999px; font-size:.8rem; }
+    .btn {
+      padding:.75rem 1rem; border:none; border-radius:12px; background:var(--brand); color:white; font-weight:600;
+      cursor:pointer; width:100%; max-width:300px; display:block; margin:.75rem auto 0;
+      transition: transform .03s ease-in-out, opacity .2s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn[disabled] { opacity:.6; cursor:not-allowed; }
+    .q-text { font-weight:600; margin-bottom:.75rem; }
+    .opt {
+      border:1px solid #e5e7eb; border-radius:12px; padding:.75rem; margin:.5rem 0; cursor:pointer; display:flex; gap:.5rem; align-items:flex-start;
+    }
+    .opt:hover { background:#f8fafc; }
+    .opt input { margin-top:.2rem; }
+    .feedback { display:none; margin-top:.5rem; border-left:4px solid var(--brand); padding:.5rem .75rem; background:#f8fbff; border-radius:8px; }
+    .correct .opt { border-color: #bbf7d0; background: #f0fdf4; }
+    .wrong .opt { border-color: #fecaca; background: #fef2f2; }
+    .correct .feedback { display:block; border-left-color:var(--correct); }
+    .wrong .feedback { display:block; border-left-color:var(--wrong); }
+    .scorebar { display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap; margin:.75rem 0 0; color:var(--muted); }
+    .badge { padding:.25rem .5rem; border-radius:999px; background:#eef2ff; color:#3730a3; font-weight:600; }
+    footer { text-align:center; color:var(--muted); font-size:.9rem; padding:1.25rem 0 2rem; }
+    @media (prefers-color-scheme: dark) {
+      body { background:#0b1220; color:#e6e8f0; }
+      .card { background:#0f172a; border-color:#1f2937; }
+      header { border-bottom-color:#1d4ed8; }
+      .opt { border-color:#1f2937; }
+      .opt:hover { background:#0b1220; }
+      .feedback { background:#0b1220; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="EasyLearn Logo">
+    <h1>EasyLearn • Cardiovascular System – II</h1>
+    <p>MCQ Quiz • Explanations revealed after each answer</p>
+  </header>
+
+  <main class="container">
+    <div class="card" id="intro">
+      <div class="pill">Instructions</div>
+      <p style="margin:.5rem 0 0">Select an option for each question. You’ll immediately see whether your answer is correct and a brief explanation. When finished, click <strong>Show Score</strong>.</p>
+      <button class="btn" id="startBtn">Start Quiz</button>
+      <div class="scorebar" id="topScore" style="display:none"></div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <div class="card" id="endCard" style="display:none">
+      <h2 style="margin-top:0">Your Score</h2>
+      <p id="scoreText"></p>
+      <div class="scorebar" id="scoreBar"></div>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> EasyLearn • Prepared by Dr. Salaheldin Terair
+  </footer>
+
+<script>
+const QUESTIONS = [{"q": "Which of the following correctly describes the normal blood flow through the heart?", "options": ["Left atrium → Pulmonary vein → Right ventricle → Aorta", "Right atrium → Tricuspid valve → Right ventricle → Pulmonary artery", "Left ventricle → Pulmonary artery → Lungs → Pulmonary vein", "Right ventricle → Pulmonary vein → Left atrium → Aorta"], "answer": 1, "explanation": "Blood passes from the right atrium through the tricuspid valve to the right ventricle, then via the pulmonary semilunar valve to the pulmonary arteries."}, {"q": "Which heart valve prevents backflow of blood from the left ventricle to the left atrium?", "options": ["Aortic semilunar valve", "Pulmonary semilunar valve", "Tricuspid valve", "Mitral (bicuspid) valve"], "answer": 3, "explanation": "The mitral valve separates the left atrium and left ventricle, preventing backflow during ventricular systole."}, {"q": "The “lub-dup” sounds of the heartbeat are caused by:", "options": ["Contraction of the atria and ventricles", "Opening of the semilunar valves", "Closing of the atrioventricular and semilunar valves", "Contraction of the myocardium"], "answer": 2, "explanation": "“Lub” = closure of AV valves; “dup” = closure of semilunar valves."}, {"q": "The structure known as the pacemaker of the heart is the:", "options": ["AV node", "SA node", "Purkinje fibers", "Bundle of His"], "answer": 1, "explanation": "The SA node initiates the heartbeat and sets the rhythm for atrial contraction."}, {"q": "In an ECG, the QRS complex represents:", "options": ["Atrial depolarization", "Ventricular depolarization", "Atrial repolarization", "Ventricular repolarization"], "answer": 1, "explanation": "QRS complex corresponds to rapid ventricular depolarization prior to contraction."}, {"q": "Which of the following best distinguishes pulmonary circulation from systemic circulation?", "options": ["Pulmonary arteries carry oxygen-rich blood", "Pulmonary veins carry oxygen-poor blood", "Pulmonary arteries carry oxygen-poor blood to the lungs", "Both carry oxygen-rich blood away from the heart"], "answer": 2, "explanation": "Pulmonary arteries transport deoxygenated blood from the right ventricle to the lungs for gas exchange."}, {"q": "Which artery supplies the stomach, spleen, and liver?", "options": ["Superior mesenteric artery", "Renal artery", "Celiac trunk", "Common iliac artery"], "answer": 2, "explanation": "The celiac trunk branches from the abdominal aorta to supply upper abdominal organs."}, {"q": "The hepatic portal vein carries blood from the digestive organs to the liver in order to:", "options": ["Increase blood oxygenation", "Detoxify absorbed substances and process nutrients", "Store bile", "Regulate heart rate"], "answer": 1, "explanation": "Nutrient-rich blood is directed to the liver for metabolism and detoxification before entering systemic circulation."}, {"q": "Venous blood flow toward the heart is aided primarily by:", "options": ["Cardiac output and arterial recoil", "Gravity and arterial pulsation", "Skeletal-muscle contractions, valves, and respiration", "Capillary filtration pressure"], "answer": 2, "explanation": "Muscle pump + venous valves + respiratory pressure changes facilitate venous return."}, {"q": "Which cardiovascular disorder results from obstruction of coronary circulation?", "options": ["Stroke (CVA)", "Myocardial infarction (MI)", "Varicose veins", "Aneurysm"], "answer": 1, "explanation": "MI occurs when coronary arteries are occluded, depriving myocardium of oxygen and causing tissue necrosis."}];
+
+const quizEl = document.getElementById('quiz');
+const startBtn = document.getElementById('startBtn');
+const scoreText = document.getElementById('scoreText');
+const endCard = document.getElementById('endCard');
+const topScore = document.getElementById('topScore');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let state = [];
+
+function renderQuiz() {
+  quizEl.innerHTML = '';
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.id = 'q-' + qi;
+
+    const qtext = document.createElement('div');
+    qtext.className = 'q-text';
+    qtext.textContent = (qi+1) + '. ' + q.q;
+    card.appendChild(qtext);
+
+    q.options.forEach((opt, oi) => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      label.setAttribute('data-oi', oi);
+      label.setAttribute('data-qi', qi);
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'q' + qi;
+      radio.value = oi;
+
+      const span = document.createElement('span');
+      span.textContent = String.fromCharCode(65+oi) + ') ' + opt;
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      card.appendChild(label);
+    });
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = 'fb-' + qi;
+    fb.innerHTML = '<strong>Explanation:</strong> ' + q.explanation;
+    card.appendChild(fb);
+
+    quizEl.appendChild(card);
+  });
+
+  // Score button
+  const scoreBtnCard = document.createElement('div');
+  scoreBtnCard.className = 'card';
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = 'Show Score';
+  btn.onclick = showScore;
+  scoreBtnCard.appendChild(btn);
+  quizEl.appendChild(scoreBtnCard);
+
+  // Init state
+  state = QUESTIONS.map(function() { return ({ "answered": false, "correct": false }); });
+
+  // Delegate clicks
+  quizEl.addEventListener('change', onSelect);
+}
+
+function onSelect(e) {
+  if (e.target && e.target.type === 'radio') {
+    const oi = parseInt(e.target.value, 10);
+    const label = e.target.closest('.opt');
+    const qi = parseInt(label.getAttribute('data-qi'), 10);
+    const card = document.getElementById('q-' + qi);
+    const correctIdx = QUESTIONS[qi].answer;
+
+    // clear styling
+    const opts = card.querySelectorAll('.opt');
+    for (let i=0;i<opts.length;i++) { opts[i].classList.remove('correct'); opts[i].classList.remove('wrong'); }
+
+    if (oi === correctIdx) {
+      label.classList.add('correct');
+      state[qi] = { "answered": true, "correct": true };
+    } else {
+      label.classList.add('wrong');
+      const correctLabel = card.querySelector('[data-oi="' + correctIdx + '"]');
+      if (correctLabel) correctLabel.classList.add('correct');
+      state[qi] = { "answered": true, "correct": false };
+    }
+    document.getElementById('fb-' + qi).style.display = 'block';
+    updateTopScore();
+  }
+}
+
+function updateTopScore() {
+  const total = QUESTIONS.length;
+  let answeredCount = 0, correctCount = 0;
+  for (let i=0;i<state.length;i++) {
+    if (state[i].answered) answeredCount++;
+    if (state[i].correct) correctCount++;
+  }
+  topScore.style.display = 'flex';
+  topScore.innerHTML = '<span class="badge">Answered: ' + answeredCount + '/' + total + '</span>' +
+                       '<span class="badge">Correct: ' + correctCount + '</span>';
+}
+
+function showScore() {
+  const total = QUESTIONS.length;
+  let correct = 0;
+  for (let i=0;i<state.length;i++) { if (state[i].correct) correct++; }
+  const pct = Math.round((correct/total)*100);
+  endCard.style.display = 'block';
+  scoreText.textContent = 'You scored ' + correct + ' out of ' + total + ' (' + pct + '%).';
+
+  const bar = document.getElementById('scoreBar');
+  bar.innerHTML = '';
+  for (let i=0;i<total;i++) {
+    const chip = document.createElement('span');
+    chip.className = 'badge';
+    chip.textContent = state[i].correct ? '✓' : '✗';
+    chip.style.background = state[i].correct ? '#dcfce7' : '#fee2e2';
+    chip.style.color = state[i].correct ? '#166534' : '#991b1b';
+    bar.appendChild(chip);
+  }
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+startBtn.addEventListener('click', function() {
+  renderQuiz();
+  document.getElementById('intro').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
